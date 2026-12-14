@@ -4,6 +4,8 @@
 
 **[▶ 在线试玩 · Play now](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/)**　｜　[无剧透游戏说明](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/guide/)　｜　[在 GitHub 阅读](guide/README.md)
 
+[H2 作品展示与 40 秒实机演示](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/h2/)　｜　[完整游戏说明](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/h2/manual/)　｜　[科普卡片收集指南](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/h2/cards/)（含收集提示）
+
 小安刚刚出生，手里的通行证怎么已经这么旧了？一封密封的信要送往零号档案馆。陪小安穿过八站，问问身边的 Echo，再看看风往哪儿吹。下一步，由你选。
 
 [![月下膜港。点击画面开始送信](guide/harbor.png)](https://amanitaaa-ztx.github.io/CELL-REBOOT-Play/)

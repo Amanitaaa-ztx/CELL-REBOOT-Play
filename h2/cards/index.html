@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>科普卡片收集指南 · 细胞重开模拟器：我好像开挂了？！</title>
+<style>*{box-sizing:border-box}
+:root{font:17px/1.85 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#193451;background:#eff4f5;scroll-padding-top:18px}
+body{margin:0}
+a{color:#046569;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ee8d35;outline-offset:3px}
+header{background:#0c2045;color:#d5fcff;border-bottom:4px solid #3ec1bb}
+.top,.wrap{width:min(1180px,94%);margin:auto}
+.top,.top nav{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+.top{padding:15px 0}
+.top strong{color:#8df7e9;font:800 18px/1.3 Consolas,monospace;letter-spacing:2px}
+.top strong:before{content:"";display:inline-block;background:#fdd181;width:11px;height:11px;margin:0 14px 1px 0;box-shadow:4px 4px #7f5982}
+.top a{font-size:15px;color:#fff4c0}
+.top a:last-child{background:#fdd181;color:#102443;padding:4px 14px;font-weight:bold;text-decoration:none;box-shadow:3px 3px #45769a}
+.wrap{display:grid;grid-template-columns:246px minmax(0,1fr);gap:27px;align-items:start;padding:30px 0 64px}
+aside{position:sticky;top:18px;max-height:calc(100vh - 40px);overflow:auto;font-size:15px}
+summary{font-weight:800;letter-spacing:.05em;color:#0a6669;cursor:pointer;border-bottom:2px solid #89c6c2;padding-bottom:8px}
+aside a{display:block;padding:6px 0;text-decoration:none;font-weight:600;line-height:1.55}
+aside a:hover{text-decoration:underline}
+aside a span{display:inline-block;margin-right:9px;color:#6b6574;font:normal 14px Consolas,monospace}
+aside p{font-size:13px;color:#496478}
+main{min-width:0;background:#fffef9;border:1px solid #ccdcdf;border-top:5px solid #164165;padding:clamp(20px,4vw,56px);padding-top:36px;box-shadow:4px 4px #dbe5e6}
+h1,h2,h3{color:#122d50;line-height:1.45;text-wrap:pretty}
+h1{margin:0 0 14px;font-size:clamp(24px,2.65vw,38px);letter-spacing:.02em}
+h1 small{display:block;font-size:15px;letter-spacing:.06em;margin-bottom:9px;color:#16716b}
+h1+p{font-size:15px;color:#4e6478;margin-top:8px}
+h2{border-top:1px solid #b7ccce;padding-top:22px;margin:2em 0 .75em;font-size:1.45em;display:flex;gap:12px;align-items:baseline}
+h2 b{background:#123757;color:#b3fff1;font:700 16px/1.35 Consolas,monospace;padding:4px 8px;box-shadow:3px 3px #f4c578}
+h3{font-size:1.14em;color:#096c6b;margin:1.7em 0 .65em}
+p{margin:.9em 0}
+li{margin:.55em 0}
+li::marker{color:#106c6d;font-weight:bold}
+ol,ul{padding-left:1.45em}
+code{font-size:.95em;background:#e5efef;padding:1px 5px;overflow-wrap:anywhere}
+img{max-width:100%;display:block;height:auto;margin:1.3em auto;box-shadow:3px 4px 0 #a7c5cd}
+blockquote{margin:1em 0;padding:3px 20px;background:#fff1cb;border-left:5px solid #e7ac3f}
+table{border-collapse:collapse;font-size:.91em;line-height:1.66;margin:1.5em 0;width:100%}
+th,td{vertical-align:top;padding:10px 13px;text-align:left;border:1px solid #cddbdd;overflow-wrap:anywhere}
+td:first-child{font-weight:bold;color:#065d60;min-width:6em}
+th{background:#153959;color:#f3f8ff}
+tbody tr:nth-child(even){background:#eef7f4}
+.cards td:nth-child(2){font-weight:600;min-width:7.5em}
+.cards td:first-child{min-width:4.7em}
+footer{border-top:1px solid #b2cdd0;margin-top:42px;padding-top:20px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.search{padding:12px 15px 16px;background:#e5f4f2;border-left:5px solid #1f837d}
+.search label{font-weight:700;color:#175e61}
+input{font:inherit;width:100%;padding:6px 12px;background:white;border:1px solid #7b9ca4;margin:5px 0}
+output{display:block;font-size:14px}
+#results{margin:10px 0 0}
+#results a{padding:.25rem 0;display:block}
+tr:target{outline:3px solid #e8ad43;background:#fff2ce!important}
+@media(max-width:960px){
+.wrap{display:block;padding:14px 0 32px;width:min(820px,96%)}
+aside{position:static;max-height:none;overflow:visible;padding:0 10px 12px}
+aside p{display:none}
+aside nav{columns:2;column-gap:18px}
+aside a{break-inside:avoid}
+main{padding:26px}
+}
+@media(max-width:620px){
+:root{font-size:16px}
+.top{padding:13px 2px;gap:8px}
+.top strong{font-size:14px;letter-spacing:1px}
+.top nav{gap:10px}
+.top a{font-size:14px}
+.top a:last-child{padding:3px 8px}
+.wrap{width:100%}
+aside{padding:0 17px 12px}
+aside nav{columns:1}
+main{padding:22px 17px;box-shadow:none;border-inline:0}
+h2{font-size:1.27em;margin-top:1.6em}
+h2 b{font-size:14px}
+h1 small{font-size:13px}
+table,tbody,tr{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{border:1px solid #b7ced0;margin-bottom:12px;padding:10px 12px}
+td{display:grid;grid-template-columns:31% minmax(0,1fr);gap:10px;padding:5px 0;border:0}
+td::before{content:attr(data-field);font-size:14px;color:#4b687a;font-weight:500}
+td:first-child{font-size:16px;border-bottom:1px dotted #accaCE}
+td>span{min-width:0}
+}
+@media print{
+:root,body{font:10.5pt/1.5 "Microsoft YaHei",sans-serif;color:#162942;background:white}
+header,aside,footer,.search{display:none}
+main,.wrap{display:block;width:auto;box-shadow:none;border:0;padding:0}
+img{max-height:92mm;max-width:100%;box-shadow:none}
+img,tr,blockquote{break-inside:avoid}
+h1,h2,h3{break-after:avoid}
+th,h2 b{background:#ddd;color:#153959}
+a{color:inherit}
+@page{margin:16mm}
+}.top .brand{text-decoration:none}.top .brand:hover{text-decoration:underline}footer{gap:10px}
+@media(max-width:380px){.top{flex-wrap:wrap}.top nav{flex:1 0 auto;justify-content:flex-end}.top strong{letter-spacing:0}.top a{font-size:13px}}
+</style></head>
+<body id="start"><header><div class="top"><a class="brand" href="../" aria-label="返回 H2 作品展示"><strong>CELL-REBOOT</strong></a><nav aria-label="玩家版"><a href="../manual/">游戏说明</a><a href="../../">进入膜港</a></nav></div></header>
+<div class="wrap"><aside><details open><summary>本页目录</summary><nav aria-label="章节"><a href='#section-1'><span>01</span>在哪里看卡片</a><a href='#section-2'><span>02</span>先从新手引导开始</a><a href='#section-3'><span>03</span>两局看遍 32 张常驻卡</a><a href='#section-4'><span>04</span>如何判断是否触发</a><a href='#section-5'><span>05</span>旅途发现 · 旅途（16 张）</a><a href='#section-6'><span>06</span>虚拟细胞项目 · 项目（8 张）</a><a href='#section-7'><span>07</span>细胞小知识 · 细胞（8 张）</a><a href='#section-8'><span>08</span>虚拟细胞能做什么？ · 应用（4 张）</a><a href='#ai-ai-4'><span>09</span>AI 怎样学？ · AI 学习（4 张）</a><a href='#section-9'><span>10</span>细胞里的分工 · 分工（4 张）</a><a href='#sjtu-software-4'><span>11</span>SJTU-Software 游戏札记 · 团队（4 张）</a><a href='#section-10'><span>12</span>旧存档与早期说明</a></nav></details><p>SJTU-Software 2027<br>Human Practices H2 · P5.9</p></aside>
+<main><h1 id="section"><small>细胞重开模拟器：我好像开挂了？！</small>科普卡片收集指南</h1>
+<p>P5.9 · 简体中文 · 按当前游戏实际判定整理</p>
+<p><strong>一共 48 张。</strong> 新存档打开「图鉴 → 虚拟细胞」就能看 33 张。VC01 在「旅途」里已经点亮，VC17～VC48 分在六个常驻主题。另有 15 张旅途发现需要在游戏中收集。图鉴的「已收集 1/16」只统计旅途发现。</p>
+<div class="search"><label for="query">查找卡片</label><input type="search" id="query" placeholder="试试 VC08、线粒体或旧岔口"><output aria-live="polite" for="query"></output><div id="results"></div></div><h2 id='section-1'><b aria-hidden='true'>01</b>在哪里看卡片</h2>
+<p><strong>行动后先看「下一步」前面。</strong> 新卡和沿途读物排在行动结果之后、继续按钮之前。宽屏上看中间的邮签，小屏上向下滚动，点卡名读正文。阅读不花算力，也不会替你选择下一步。暂时不想读，可以直接继续。</p>
+<ul>
+<li><strong>旅途发现</strong>　VC01～VC16 里，VC01 开局自带。其他卡首次达成条件时收集，跨局保留。新获得的卡会出现在「新资料卡」或直接随相关操作打开。离开这一步或重新载入后，临时提示消失，已获得的卡仍保存在「图鉴 → 虚拟细胞 → 旅途」。</li>
+<li><strong>沿途读物</strong>　VC17～VC48 无需解锁。引导每站行动后并列推荐 2 张，标准和挑战每步行动后推荐 1 张。引子来自泡泡、小安或 Echo。停留在同一步重新载入，推荐不变。</li>
+<li><strong>泡泡的旧题</strong>　只给还缺对应卡的玩家。归档过至少 1 局新版标准或挑战旅程后，后续标准或挑战旅程会在指定站的<strong>第 1 步行动后</strong>附上补读入口。此前即使中途失败，只要已归档就算。新手引导和旧版报告不算。点标题才收集并打开，跳过后可等下局。补读不会让 Echo 提供预测，也不会新增样本或改变分数。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>可补读的卡</th>
+<th>站点</th>
+<th>本局第几步行动后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC02 · 没有记录，怎么猜？</td>
+<td>膜港</td>
+<td>1</td>
+</tr>
+<tr>
+<td>VC03 · 一次成功就够了吗？</td>
+<td>信号街</td>
+<td>3</td>
+</tr>
+<tr>
+<td>VC09 · 换个地方，老办法还管用吗？</td>
+<td>白雾区</td>
+<td>9</td>
+</tr>
+<tr>
+<td>VC05 · 两边一样多，信谁呀？</td>
+<td>旧岔口</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-2'><b aria-hidden='true'>02</b>先从新手引导开始</h2>
+<ul>
+<li>按提示完成 8 站，沿途可获得 VC02、VC08、VC04、VC11，归档再获得 VC14。加上初始的 VC01，旅途发现共有 6 张。</li>
+<li>想多拿两张，第 1 站点「为什么」，第 7 站点「翻看通行证」，可分别得到 VC06、VC13。错过也可在标准或挑战旅程的对应站点完成一次行动。</li>
+</ul>
+<h2 id='section-3'><b aria-hidden='true'>03</b>两局看遍 32 张常驻卡</h2>
+<p>下表按从未走过新版标准或挑战旅程的新存档计算。这里把标准和挑战统称为正式旅程。<strong>连续两局各走完 21 步，就能在沿途看见全部 32 张常驻卡的入口。</strong> 其中首局推荐 21 张，第二局补齐 11 张。无需达成送达目标，也无需先完成引导。旅途发现的 15 张待收集卡仍要分别满足条件。</p>
+<table>
+<thead>
+<tr>
+<th>站点</th>
+<th>正式旅程步数</th>
+<th>引导推荐</th>
+<th>正式第 1 局</th>
+<th>正式第 2 局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 膜港</td>
+<td>1～2</td>
+<td>VC17、VC25</td>
+<td>VC45 → VC33</td>
+<td>VC17 → VC25</td>
+</tr>
+<tr>
+<td>2 · 信号街</td>
+<td>3～5</td>
+<td>VC18、VC26</td>
+<td>VC34 → VC44 → VC18</td>
+<td>VC26 → VC34 → VC44</td>
+</tr>
+<tr>
+<td>3 · 线粒体站</td>
+<td>6～8</td>
+<td>VC19、VC27</td>
+<td>VC42 → VC41 → VC19</td>
+<td>VC27 → VC42 → VC41</td>
+</tr>
+<tr>
+<td>4 · 白雾区</td>
+<td>9～11</td>
+<td>VC20、VC28</td>
+<td>VC38 → VC36 → VC20</td>
+<td>VC28 → VC38 → VC36</td>
+</tr>
+<tr>
+<td>5 · 风廊</td>
+<td>12～13</td>
+<td>VC21、VC29</td>
+<td>VC46 → VC43</td>
+<td>VC21 → VC29</td>
+</tr>
+<tr>
+<td>6 · 旧岔口</td>
+<td>14～16</td>
+<td>VC22、VC30</td>
+<td>VC47 → VC37 → VC22</td>
+<td>VC30 → VC47 → VC37</td>
+</tr>
+<tr>
+<td>7 · 微管线</td>
+<td>17～18</td>
+<td>VC23、VC31</td>
+<td>VC35 → VC40</td>
+<td>VC23 → VC31</td>
+</tr>
+<tr>
+<td>8 · 档案馆</td>
+<td>19～21</td>
+<td>VC24、VC32</td>
+<td>VC48 → VC39 → VC24</td>
+<td>VC32 → VC48 → VC39</td>
+</tr>
+</tbody>
+</table>
+<p>每站独立轮换 4 张。本站累计行动次数会加上此前已归档的新版标准和挑战旅程在<strong>本站实际走过的步数</strong>。休整和最后一次失手也算，未走到的站不跳号。引导只展示固定的两张，不占轮次。例如首局在信号街只走了 1 步就归档，下局信号街从 VC44 接着读，线粒体站仍从 VC42 开始。</p>
+<h2 id='section-4'><b aria-hidden='true'>04</b>如何判断是否触发</h2>
+<ul>
+<li><strong>自动展开</strong>　只有 VC02 和 VC10 在自然触发并首次获得时自动展开正文，每张至多一次。若同一时刻有多张可展开，优先 VC10，其次 VC02。补读 VC02 靠主动点击，不会额外弹出。重新载入不会重弹正文。</li>
+<li><strong>同一步多张</strong>　满足多条时可以同时收集。例如正式旅程在有风的风廊问 Echo，所选冒险获明确的成功预测却失手，可同时满足 VC10、VC11、VC14、VC16。若都是新卡，VC10 展开，其余以链接列出。</li>
+<li><strong>问 Echo</strong>　只比较当下能量够用的冲刺、摸索。两种都做不了、没有返回结果，或算力不足看不到投票时，不会靠这次提问触发 VC02～VC05、VC09。「记录不够」仍可能触发 VC02、VC03、VC09。「独立思考」挑战关闭了提问，依然可以阅读常驻卡、主动补读旧题并收集不依赖提问的卡。</li>
+<li><strong>相似记录</strong>　只比较同一站、同一种走法。生命差、能量差及两倍难度差取绝对值后相加，合计不超过 5 才算相似。优先选最相似的 5 条，同样相似时优先选最近的记录。至少 3 条才投票，投票花 1 或 2 格算力。个人记录只统计游戏保留的最近 500 次真实冒险，引导演练、练习票和休整不算个人冒险。</li>
+<li><strong>查报告</strong>　归档和主页「过去的记录」会核对最新报告中的 VC14、VC15 条件。回看后可从图鉴确认是否已收集。单独翻看日记或旧步骤不会补触发其他卡。</li>
+</ul>
+<h2 id='section-5'><b aria-hidden='true'>05</b>旅途发现 · 旅途（16 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC01</td>
+<td>电脑里也能养细胞？</td>
+<td>新存档自带。每局第 1 站「膜港」首步行动前显示「旅途卡片」入口，不自动展开。</td>
+<td>无需解锁。看到泡泡问「小安，想过怎么让电脑猜细胞的下一步吗？」时可点卡名。也可从「图鉴 → 角色」或「图鉴 → 虚拟细胞 → 旅途」阅读。</td>
+</tr>
+<tr>
+<td>VC02</td>
+<td>没有记录，怎么猜？</td>
+<td>无个人冒险记录时问 Echo，至少有一种可尝试的走法，且所有可尝试的走法都显示 0 条相似记录。首次自然获得时自动展开。</td>
+<td>引导第 1 站按提示提问即可。已归档过新版标准或挑战旅程后，若还缺此卡，可在后续标准或挑战旅程第 1 站「膜港」首步行动后点「泡泡的旧题」补读。</td>
+</tr>
+<tr>
+<td>VC03</td>
+<td>一次成功就够了吗？</td>
+<td>问 Echo，至少一种可尝试的走法只有 1 或 2 条相似记录。首次达成收集，不自动展开。</td>
+<td>已归档过新版标准或挑战旅程后，若还缺此卡，可在后续标准或挑战旅程第 2 站「信号街」首步行动后点「泡泡的旧题」补读。</td>
+</tr>
+<tr>
+<td>VC04</td>
+<td>Echo 在比什么？</td>
+<td>问 Echo 并实际花费算力，至少一种走法显示「更可能成功」或「更可能失手」。首次达成收集，不自动展开。</td>
+<td>不用照着预测走。练习记录投出的结果也算。收集后可从「新资料卡」或「旅途」打开。</td>
+</tr>
+<tr>
+<td>VC05</td>
+<td>两边一样多，信谁呀？</td>
+<td>问 Echo 并实际花费算力，至少一种走法显示「成功和失手一样多」，即 4 票中有 2 票成功。首次收集，不自动展开。</td>
+<td>已归档过新版标准或挑战旅程后，若还缺此卡，可在后续标准或挑战旅程第 6 站「旧岔口」首步行动后点「泡泡的旧题」补读。</td>
+</tr>
+<tr>
+<td>VC06</td>
+<td>细胞也有大门吗？</td>
+<td>标准或挑战旅程在第 1 站「膜港」完成任一行动即可收集。已收集的不重复发卡，不自动展开。</td>
+<td>各模式都可在膜港行动前或看结果时点「为什么」直接收集并阅读。新手引导需主动点。</td>
+</tr>
+<tr>
+<td>VC07</td>
+<td>同一座城，为什么只亮几盏灯？</td>
+<td>第 2 站「信号街」结算某一步行动时，这一步的信号净变化大于 0。首次达成收集，不自动展开。</td>
+<td>看这一步的信号增量，含当步入站和途中事件的影响。光选事件还需完成行动。收集后到「旅途」阅读。</td>
+</tr>
+<tr>
+<td>VC08</td>
+<td>能量从哪儿来？</td>
+<td>第 3 站「线粒体站」选择休整并结算，或点下一步、选岔路进入本站某一步时，冲刺或摸索至少有一种能量不足。首次收集，不自动展开。</td>
+<td>引导第 3 站的休整即可收集。教学锁定或途中事件临时改变能量不单独触发入站检查。收集后到「旅途」阅读。</td>
+</tr>
+<tr>
+<td>VC09</td>
+<td>换个地方，老办法还管用吗？</td>
+<td>第 4 站「白雾区」问 Echo，至少一种可尝试的走法显示「记录不够」（0～2 条），且个人记录里已有其他站的冒险。首次收集，不自动展开。</td>
+<td>已归档过新版标准或挑战旅程后，若还缺此卡，可在后续标准或挑战旅程第 4 站「白雾区」首步行动后点「泡泡的旧题」补读。</td>
+</tr>
+<tr>
+<td>VC10</td>
+<td>有记录，怎么还猜错了？</td>
+<td>本步花算力问过 Echo，实际选的冲刺或摸索有明确预测，结果恰好相反。首次收集并自动展开一次。</td>
+<td>预测成功却失手、预测失手却成功都算。只看选中的走法。平票和休整不算，可与 VC14、VC16 同时获得。</td>
+</tr>
+<tr>
+<td>VC11</td>
+<td>谁看见了风？</td>
+<td>第 5 站「风廊」有风，本步花算力问过 Echo 且至少一种走法有可见投票，结算行动时首次收集，不自动展开。</td>
+<td>平票也算，之后休整、选另一条路或 Echo 猜对都可以。与 VC10 同步获得时可点「新资料卡」，也可到「旅途」重读。</td>
+</tr>
+<tr>
+<td>VC12</td>
+<td>它还记得上次吗？</td>
+<td>第 6 站「旧岔口」有上一局日记时，在本局第一次成功读到旧页后收集，卡片随日记打开。</td>
+<td>行动前点「读读上一局的日记」。上一局即使没走到旧岔口也可读最后一条。点普通日记不算。收集后可到「旅途」重读。</td>
+</tr>
+<tr>
+<td>VC13</td>
+<td>细胞里也有小火车？</td>
+<td>标准或挑战旅程在第 7 站「微管线」完成任一行动即可收集。已收集的不重复发卡，不自动展开。</td>
+<td>各模式都可在微管线行动前或看结果时点「翻看通行证」直接收集并阅读。新手引导需主动点。</td>
+</tr>
+<tr>
+<td>VC14</td>
+<td>猜完以后，谁来核对？</td>
+<td>标准或挑战旅程首次结算有效预测时收集。所选冒险须有已付费的明确预测，且已有成败。猜对、猜错都算，不自动展开。</td>
+<td>引导按提示完成后在归档时获得。归档或点「过去的记录」也会核对最新报告，有至少 1 次有效预测即可补收。</td>
+</tr>
+<tr>
+<td>VC15</td>
+<td>没走的路，也能算吗？</td>
+<td>同一局的前 3 次冒险全是冲刺或全是摸索，忽略休整。标准或挑战旅程在第 3 次冒险结算时收集，不自动展开。</td>
+<td>不要求连续 3 步或成功。后来改走另一条路也算。归档或点「过去的记录」时会按最新报告中前 3 次冒险复查。</td>
+</tr>
+<tr>
+<td>VC16</td>
+<td>失手这页，要撕掉吗？</td>
+<td>标准或挑战旅程中，冲刺或摸索失手就能收集，已收集的不重复发卡，不自动展开。引导的固定失手和休整不算。</td>
+<td>不用先问 Echo。可以和 VC10 同一步获得。旧存档曾错过时，下一次非引导冒险失手即可补收。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-6'><b aria-hidden='true'>06</b>虚拟细胞项目 · 项目（8 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC17</td>
+<td>谁在建虚拟细胞？</td>
+<td>第 1 站「膜港」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 1 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 1 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC18</td>
+<td>怎样给细胞拍快照？</td>
+<td>第 2 站「信号街」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 2 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 5 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC19</td>
+<td>STATE 怎样读地图？</td>
+<td>第 3 站「线粒体站」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 3 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 8 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC20</td>
+<td>雾里也能认路吗？</td>
+<td>第 4 站「白雾区」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 4 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 11 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC21</td>
+<td>什么叫扰动？</td>
+<td>第 5 站「风廊」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 5 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 12 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC22</td>
+<td>比赛怎么判分？</td>
+<td>第 6 站「旧岔口」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 6 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 16 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC23</td>
+<td>简单的猜法也能赢？</td>
+<td>第 7 站「微管线」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 7 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 17 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+<tr>
+<td>VC24</td>
+<td>有了预测还要核对吗？</td>
+<td>第 8 站「档案馆」累计第 3 次行动后推荐，此后每 4 次轮到一次。引导第 8 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 21 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 项目」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-7'><b aria-hidden='true'>07</b>细胞小知识 · 细胞（8 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC25</td>
+<td>细胞怎么收信？</td>
+<td>第 1 站「膜港」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 1 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 2 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC26</td>
+<td>细胞核里放着什么？</td>
+<td>第 2 站「信号街」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 2 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 3 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC27</td>
+<td>谁把图纸做成蛋白质？</td>
+<td>第 3 站「线粒体站」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 3 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 6 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC28</td>
+<td>细胞里是空的吗？</td>
+<td>第 4 站「白雾区」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 4 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 9 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC29</td>
+<td>细胞也有骨架？</td>
+<td>第 5 站「风廊」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 5 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 13 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC30</td>
+<td>细胞分家前先做什么？</td>
+<td>第 6 站「旧岔口」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 6 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 14 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC31</td>
+<td>谁在给包裹分拣？</td>
+<td>第 7 站「微管线」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 7 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 18 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+<tr>
+<td>VC32</td>
+<td>谁在回收旧零件？</td>
+<td>第 8 站「档案馆」累计第 4 次行动后推荐，此后每 4 次轮到一次。引导第 8 站行动后也推荐。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 2 局第 19 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 细胞」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-8'><b aria-hidden='true'>08</b>虚拟细胞能做什么？ · 应用（4 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC33</td>
+<td>虚拟细胞能放大几层？</td>
+<td>第 1 站「膜港」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 2 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 应用」。</td>
+</tr>
+<tr>
+<td>VC34</td>
+<td>模型能给照片补上荧光吗？</td>
+<td>第 2 站「信号街」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 3 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 应用」。</td>
+</tr>
+<tr>
+<td>VC35</td>
+<td>给 RNA 加上地址有什么用？</td>
+<td>第 7 站「微管线」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 17 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 应用」。</td>
+</tr>
+<tr>
+<td>VC36</td>
+<td>快照能排成一部电影吗？</td>
+<td>第 4 站「白雾区」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 10 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 应用」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='ai-ai-4'><b aria-hidden='true'>09</b>AI 怎样学？ · AI 学习（4 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC37</td>
+<td>为什么把数据分成三份？</td>
+<td>第 6 站「旧岔口」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 15 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → AI 学习」。</td>
+</tr>
+<tr>
+<td>VC38</td>
+<td>旧题全对，新题怎么错了？</td>
+<td>第 4 站「白雾区」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 9 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → AI 学习」。</td>
+</tr>
+<tr>
+<td>VC39</td>
+<td>猜对九成就够了吗？</td>
+<td>第 8 站「档案馆」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 20 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → AI 学习」。</td>
+</tr>
+<tr>
+<td>VC40</td>
+<td>预测时怎么能看见回执？</td>
+<td>第 7 站「微管线」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 18 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → AI 学习」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-9'><b aria-hidden='true'>10</b>细胞里的分工 · 分工（4 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC41</td>
+<td>粗面内质网为什么粗？</td>
+<td>第 3 站「线粒体站」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 7 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 分工」。</td>
+</tr>
+<tr>
+<td>VC42</td>
+<td>细胞核外也有 DNA？</td>
+<td>第 3 站「线粒体站」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 6 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 分工」。</td>
+</tr>
+<tr>
+<td>VC43</td>
+<td>一条链能做多少种工作？</td>
+<td>第 5 站「风廊」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 13 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 分工」。</td>
+</tr>
+<tr>
+<td>VC44</td>
+<td>同一本说明书，怎么分工？</td>
+<td>第 2 站「信号街」累计第 2 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 4 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 分工」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='sjtu-software-4'><b aria-hidden='true'>11</b>SJTU-Software 游戏札记 · 团队（4 张）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>中文卡名</th>
+<th>触发条件与频次</th>
+<th>手动入口与补充条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VC45</td>
+<td>为什么做一款送信游戏？</td>
+<td>第 1 站「膜港」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 1 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 团队」。</td>
+</tr>
+<tr>
+<td>VC46</td>
+<td>这一趟谁来拿主意？</td>
+<td>第 5 站「风廊」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 12 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 团队」。</td>
+</tr>
+<tr>
+<td>VC47</td>
+<td>没走过的路，哪来的练习票？</td>
+<td>第 6 站「旧岔口」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 14 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 团队」。</td>
+</tr>
+<tr>
+<td>VC48</td>
+<td>问了三次，怎么只算一题？</td>
+<td>第 8 站「档案馆」累计第 1 次行动后推荐，此后每 4 次轮到一次。无需解锁，不自动展开。</td>
+<td>连续走满 21 步时，首次在正式第 1 局第 19 步后出现。可点「沿途读物」，或随时到「图鉴 → 虚拟细胞 → 团队」。</td>
+</tr>
+</tbody>
+</table>
+<h2 id='section-10'><b aria-hidden='true'>12</b>旧存档与早期说明</h2>
+<ul>
+<li>从旧版 P4 存档升级时，初始带有 VC01 和全部常驻卡。沿用旧规则的旅程和旧报告不会补发旅途发现，也不参与常驻卡轮换或旧题资格计算。旧版经典或困难路线需要先按游戏提示处理未完成的旧旅程。</li>
+<li>已有卡片记录的新版存档保留收集和自动展开记录。早期指南的 32 张包括 16 张旅途卡和 16 张常驻读物，如今已增至 48 张，新增的 VC33～VC48 也会在正式旅程中出现。</li>
+<li>已经错过的 VC16 可以在下次正式冒险失手时补收。VC15 只看同一局最早的 3 次冒险，后续换走法不影响判断。VC06、VC13 仍可手动打开，正式旅程还可在对应站点完成行动后获得。</li>
+</ul>
+<footer><a href="#start">↑ 回到顶部</a><a href="../">H2 作品展示</a><a href="../manual/">游戏说明 →</a></footer></main></div>
+<script>const small=matchMedia('(max-width:960px)')
+const toc=document.querySelector('details')
+if(small.matches)toc.open=false
+toc.addEventListener('click',e=>{if(small.matches&&e.target.closest('a'))toc.open=false})
+for(const table of document.querySelectorAll('table')){
+ const headers=[...table.querySelectorAll('th')].map(th=>th.textContent)
+ for(const row of table.tBodies[0].rows){
+  if(/^VC\d\d$/.test(row.cells[0].textContent)){
+   row.id=row.cells[0].textContent
+   table.classList.add('cards')
+  }
+  for(const cell of row.cells){
+   cell.dataset.field=headers[cell.cellIndex]
+   const span=document.createElement('span')
+   span.append(...cell.childNodes)
+   cell.append(span)
+  }
+ }
+}
+const input=document.querySelector('input')
+if(input){
+ const rows=[...document.querySelectorAll('.cards tr[id]')]
+ const list=document.getElementById('results')
+ const status=document.querySelector('output')
+ input.addEventListener('input',()=>{
+  const q=input.value.trim().toLowerCase()
+  list.replaceChildren()
+  const matches=q?rows.filter(r=>r.textContent.toLowerCase().includes(q)):[]
+  status.textContent=q?'共找到 '+matches.length+' 张'+(matches.length?'，点标题跳转':'，请试试其他关键词'):'共 '+rows.length+' 张，支持编号、卡名、站点或条件'
+  for(const row of matches){
+   const link=document.createElement('a')
+   link.href='#'+row.id
+   link.textContent=row.id+' · '+row.cells[1].textContent
+   list.append(link)
+  }
+ })
+ input.dispatchEvent(new Event('input'))
+}</script></body></html>

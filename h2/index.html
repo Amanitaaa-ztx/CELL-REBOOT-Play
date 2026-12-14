@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>细胞重开模拟器 · H2 作品展示 · SJTU-Software 2027</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f7faff;color:#101f47;font:16px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body{margin:auto;width:min(1130px,91vw);padding:24px 0}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{font-weight:700;color:#1047c6;padding:0 0 16px;border-bottom:2px solid #16336a}
+header span:last-child{color:#1f4568;font-size:14px}
+main{display:grid;grid-template-columns:0.94fr 1.25fr;gap:4%;align-items:center;padding:34px 0}
+h1{font-size:clamp(32px,3.8vw,48px);line-height:1.3;letter-spacing:.015em;margin:0}
+small{color:#1945ba;font:bold 16px/1.5 Consolas,monospace;letter-spacing:.12em}
+p{margin:13px 0;color:#324968}
+video{width:100%;display:block;aspect-ratio:16 / 9;object-fit:contain;background:#091a3b;box-shadow:0 8px 20px #09225a19}
+a{color:#1249c5;text-underline-offset:4px}
+a:hover{color:#056359}
+a:focus-visible{outline:3px solid #cb6d0a;outline-offset:5px}
+.play{background:#104ac8;color:white;padding:10px 23px;display:inline-block;font-weight:700;border-radius:5px;text-decoration:none;font-size:18px}
+.play:hover{background:#153271;color:white}
+.action{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:17px 0}
+.tip,figcaption,footer{font-size:14px;color:#415573;margin:0}
+figure{margin:0}figcaption{display:flex;gap:12px;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+h2{font-size:20px;margin:0;padding:0 0 9px;border-bottom:2px solid #16336a}
+.files a{display:grid;grid-template-columns:32% 1fr 7%;align-items:center;text-decoration:none;padding:12px 0;border-bottom:1px solid #cbd8ec;gap:1%}
+.files a:hover{background:#ebf2ff}
+.files span{font-size:15px;color:#334967}
+.files em{justify-self:end;font:700 14px Consolas,monospace;letter-spacing:.06em;color:#386378}
+footer{margin-top:18px}
+@media(max-width:790px){main{display:block;padding:21px 0}figure{margin-top:22px}.files a{grid-template-columns:1fr 58px;gap:0}.files span{grid-row:2;grid-column:1 / 3}.files em{grid-column:2;grid-row:1}header{gap:2px}footer{justify-content:flex-start}}
+main>*{min-width:0}
+@media(max-width:480px){.files a{grid-template-columns:minmax(0,1fr) 48px}.files strong{font-size:16px}figcaption{gap:4px}}
+</style></head>
+<body>
+<header><span>SJTU-Software 2027</span><span>Human Practices　/　H2　科普向轻量化小游戏</span></header>
+<main><div>
+<small>CELL REBOOT</small>
+<h1>细胞重开模拟器</h1>
+<p>陪小安穿过八站，把信送到零号档案馆。风车正在倒转，Echo 却说过去五次冲刺有四次成功。现在轮到你选了。</p>
+<div class="action"><a class="play" href="../">开始游戏　→</a><a href="manual/">查看玩法</a></div>
+<p class="tip">无需安装。进度保存在当前浏览器中。从离线版接着玩时，先在原游戏里导出存档，再到网页版「设置」中导入。</p>
+</div>
+<figure><video controls playsinline preload="none" poster="../guide/harbor.png" aria-label="带中文字幕的游戏实机演示" src="demo.mp4"></video><figcaption><span>40 秒实机演示　/　从膜港出发，到实验室验证预测</span><a href="demo.mp4">单独播放</a></figcaption></figure></main>
+<section class="files" aria-labelledby="materials"><h2 id="materials">作品材料</h2>
+<a href="manual/#purpose"><strong>科普与 iGEM 成果展示</strong><span>从风廊的预测出发，了解虚拟细胞、模型的局限和团队札记</span><em>H2</em></a>
+<a href="../guide/"><strong>无剧透入门指南</strong><span>第一次送信，先熟悉行动、路线和 Echo 的投票依据</span><em>HTML</em></a>
+<a href="manual/"><strong>游戏说明</strong><span>八站路线、信号目标、邮票与挑战，含部分解锁提示</span><em>HTML</em></a>
+<a href="cards/"><strong>48 张科普卡片收集指南</strong><span>按编号、卡名或站点查找卡片，含触发条件与补读提示</span><em>HTML</em></a>
+</section>
+<footer><span>P5.9　/　团队札记可在「图鉴 → 虚拟细胞 → 团队」阅读</span><a href="https://github.com/Amanitaaa-ztx/CELL-REBOOT-Play" rel="noreferrer" target="_blank">GitHub 项目主页↗</a></footer>
+</body>
+</html>
